@@ -1,0 +1,687 @@
+.jivo-widget {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+/* Proactive greeting bubble */
+.jivo-proactive {
+  position: relative;
+  max-width: 280px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 16px 16px 4px 16px;
+  padding: 13px 32px 13px 15px;
+  box-shadow: var(--shadow-widget);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  cursor: pointer;
+  animation: widgetPopIn 0.3s ease;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+
+.jivo-proactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--jivo-green);
+}
+
+.jivo-proactive__close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.jivo-proactive__close:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* Floating launcher button */
+.jivo-launcher {
+  position: relative;
+  height: 60px;
+  padding: 0 22px 0 18px;
+  border-radius: 999px;
+  background: var(--jivo-gradient);
+  color: var(--text-on-brand);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 0.94rem;
+  box-shadow: var(--shadow-launcher);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.jivo-launcher:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 14px 32px rgba(0, 188, 110, 0.48);
+}
+
+.jivo-launcher:active {
+  transform: scale(0.98);
+}
+
+.jivo-launcher__badge {
+  position: absolute;
+  top: -4px;
+  right: -2px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--danger);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--bg-surface);
+}
+
+/* Chat Window */
+.jivo-window {
+  width: 390px;
+  height: 600px;
+  max-height: calc(100vh - 48px);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  box-shadow: var(--shadow-widget);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: widgetPopIn 0.24s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+/* Header */
+.jivo-header {
+  background: var(--jivo-gradient);
+  color: var(--text-on-brand);
+  padding: 15px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.jivo-header__profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.jivo-avatar {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.88rem;
+  flex-shrink: 0;
+}
+
+.jivo-avatar__dot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--jivo-online);
+  border: 2px solid #00a862;
+  animation: pulseRing 2.2s infinite;
+}
+
+.jivo-header__info {
+  min-width: 0;
+}
+
+.jivo-header__name {
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.jivo-header__status {
+  font-size: 0.76rem;
+  opacity: 0.92;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jivo-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.jivo-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.92);
+  transition: background-color 0.15s ease;
+}
+
+.jivo-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Message List with 3D Snow background */
+.jivo-messages-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg-chat-body);
+}
+
+.jivo-snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.jivo-messages {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  overflow-y: auto;
+  padding: 16px 14px 44px;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.jivo-date-divider {
+  align-self: center;
+  font-size: 0.73rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  padding: 3px 11px;
+  border-radius: 999px;
+  margin-bottom: 2px;
+}
+
+.jivo-msg-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  animation: bubbleSlideIn 0.2s ease;
+}
+
+.jivo-msg-row--user {
+  justify-content: flex-end;
+}
+
+.jivo-msg-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--jivo-gradient);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.jivo-bubble {
+  max-width: 80%;
+  padding: 10px 13px;
+  border-radius: 16px;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  box-shadow: var(--shadow-bubble);
+}
+
+.jivo-bubble--ai {
+  background: var(--bg-bubble-ai);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-bottom-left-radius: 4px;
+}
+
+.jivo-bubble--user {
+  background: var(--bg-bubble-user);
+  color: var(--text-on-brand);
+  border-bottom-right-radius: 4px;
+}
+
+.jivo-bubble__attachments {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.jivo-attachment-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.12);
+  font-size: 0.78rem;
+}
+
+.jivo-bubble--ai .jivo-attachment-chip {
+  background: var(--bg-surface-secondary);
+}
+
+.jivo-attachment-preview {
+  max-width: 100%;
+  max-height: 140px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.jivo-bubble__meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 4px;
+  font-size: 0.69rem;
+  opacity: 0.72;
+}
+
+/* Typing indicator */
+.jivo-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 11px 14px;
+}
+
+.jivo-typing__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--jivo-green);
+  animation: typingBounce 1.2s infinite ease-in-out;
+}
+
+.jivo-typing__dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.jivo-typing__dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+.jivo-stream-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  background: var(--jivo-green);
+  border-radius: 1px;
+  animation: streamCursorBlink 0.9s steps(1) infinite;
+}
+
+@keyframes streamCursorBlink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Rating card */
+.jivo-rating {
+  align-self: center;
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+  animation: bubbleSlideIn 0.22s ease;
+}
+
+.jivo-rating__btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jivo-rating__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface-secondary);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.jivo-rating__btn:hover {
+  border-color: var(--jivo-green);
+  color: var(--jivo-green);
+}
+
+/* Quick Replies */
+.jivo-quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 14px 4px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.jivo-quick-chip {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--jivo-green);
+  background: var(--jivo-green-soft);
+  color: var(--jivo-green);
+  font-size: 0.78rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.jivo-quick-chip:hover {
+  background: var(--jivo-green);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Input area */
+.jivo-composer {
+  position: relative;
+  background: var(--bg-surface);
+  padding: 10px 12px 8px;
+  border-top: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.jivo-pending-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.jivo-pending-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--bg-surface-secondary);
+  border: 1px solid var(--border-color);
+  font-size: 0.76rem;
+  color: var(--text-primary);
+  max-width: 100%;
+}
+
+.jivo-pending-file__name {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jivo-pending-file__remove {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+}
+
+.jivo-pending-file__remove:hover {
+  color: var(--danger);
+}
+
+.jivo-input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 6px 8px;
+  transition: border-color 0.15s ease;
+}
+
+.jivo-input-row:focus-within {
+  border-color: var(--jivo-green);
+}
+
+.jivo-textarea {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  resize: none;
+  font-size: 0.89rem;
+  line-height: 1.4;
+  max-height: 92px;
+  min-height: 24px;
+  padding: 4px 4px;
+  color: var(--text-primary);
+}
+
+.jivo-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.jivo-tool-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.jivo-tool-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--jivo-green);
+}
+
+.jivo-tool-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.jivo-tool-btn--recording {
+  background: rgba(239, 68, 68, 0.16);
+  color: var(--danger);
+  animation: micPulse 1.3s infinite;
+}
+
+.jivo-tool-btn--recording:hover {
+  background: rgba(239, 68, 68, 0.24);
+  color: var(--danger);
+}
+
+.jivo-voice-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  margin-bottom: 7px;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  font-size: 0.78rem;
+  color: var(--text-primary);
+  animation: bubbleSlideIn 0.16s ease;
+}
+
+.jivo-voice-banner__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--danger);
+  flex-shrink: 0;
+  animation: micPulse 1.2s infinite;
+}
+
+.jivo-voice-banner__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jivo-voice-error {
+  margin-bottom: 7px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--danger);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
+@keyframes micPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+.jivo-send-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--jivo-gradient);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.jivo-send-btn:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+.jivo-send-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Emoji popover */
+.jivo-emoji-popover {
+  position: absolute;
+  bottom: 78px;
+  left: 12px;
+  width: 248px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: var(--shadow-widget);
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  z-index: 10;
+  animation: bubbleSlideIn 0.16s ease;
+}
+
+.jivo-emoji-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.12s ease, transform 0.12s ease;
+}
+
+.jivo-emoji-btn:hover {
+  background: var(--bg-hover);
+  transform: scale(1.12);
+}
+
+.jivo-footer-brand {
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+.jivo-footer-brand strong {
+  color: var(--jivo-green);
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .jivo-widget {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .jivo-window {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: none;
+  }
+}

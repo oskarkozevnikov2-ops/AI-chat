@@ -1,0 +1,328 @@
+.demo-page {
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  background-image: var(--bg-page-accent);
+  padding-bottom: 110px;
+  transition: background-color 0.25s ease;
+}
+
+.demo-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--bg-surface) 84%, transparent);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.demo-nav__inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.demo-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.demo-brand__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--jivo-gradient);
+  color: var(--text-on-brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(0, 188, 110, 0.28);
+}
+
+.demo-brand__name {
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.demo-brand__name strong {
+  color: var(--jivo-green);
+  font-weight: 700;
+}
+
+.demo-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: var(--bg-surface-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--jivo-green);
+  transform: translateY(-1px);
+}
+
+.demo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.demo-btn--lg {
+  padding: 13px 22px;
+  font-size: 0.95rem;
+  border-radius: 12px;
+}
+
+.demo-btn--primary {
+  background: var(--jivo-gradient);
+  color: var(--text-on-brand);
+  box-shadow: 0 8px 20px rgba(0, 188, 110, 0.26);
+}
+
+.demo-btn--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 188, 110, 0.36);
+}
+
+.demo-btn--secondary {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.demo-btn--secondary:hover {
+  border-color: var(--jivo-green);
+  transform: translateY(-1px);
+}
+
+.demo-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px 24px 0;
+}
+
+.demo-hero {
+  text-align: center;
+  max-width: 740px;
+  margin: 0 auto 48px;
+}
+
+.demo-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--jivo-green-soft);
+  color: var(--jivo-green);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.demo-hero__title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+}
+
+.demo-hero__title span {
+  color: var(--jivo-green);
+}
+
+.demo-hero__subtitle {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+}
+
+.demo-hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.demo-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 56px;
+}
+
+.metric-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.metric-card__value {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--jivo-green);
+  margin-bottom: 4px;
+}
+
+.metric-card__label {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.demo-section-head {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.demo-section-head h2 {
+  font-size: 1.65rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.demo-section-head p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pricing-card {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 26px 22px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.pricing-card--featured {
+  border-color: var(--jivo-green);
+  box-shadow: 0 12px 32px rgba(0, 188, 110, 0.16);
+}
+
+.pricing-card__badge {
+  position: absolute;
+  top: -11px;
+  right: 18px;
+  background: var(--jivo-gradient);
+  color: var(--text-on-brand);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.pricing-card__name {
+  font-size: 1.15rem;
+  margin-bottom: 10px;
+}
+
+.pricing-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.pricing-card__price strong {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.pricing-card__price span {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.pricing-card__desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+}
+
+.pricing-card__features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 22px;
+  flex: 1;
+}
+
+.pricing-card__features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+
+.pricing-card__check {
+  color: var(--jivo-green);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.pricing-card__btn {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .demo-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .theme-toggle-btn span {
+    display: none;
+  }
+
+  .demo-nav__inner {
+    padding: 12px 16px;
+  }
+
+  .demo-main {
+    padding: 32px 16px 0;
+  }
+}
